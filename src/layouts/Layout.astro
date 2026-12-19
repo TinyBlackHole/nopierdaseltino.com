@@ -1,23 +1,83 @@
+---
+import { negocio } from '../data/negocio';
+
+interface Props {
+	title?: string;
+	description?: string;
+	/** URL de Google Fonts para esta página */
+	fonts?: string;
+}
+
+const {
+	title = `${negocio.nombre} · Piñatas personalizadas en Cancún`,
+	description = `Piñatas personalizadas hechas a mano en Cancún. ${negocio.descripcion}`,
+	fonts,
+} = Astro.props;
+---
+
 <!doctype html>
-<html lang="en">
+<html lang="es-MX">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/png" href="/favicon.png" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="es_MX" />
+		{
+			fonts && (
+				<>
+					<link rel="preconnect" href="https://fonts.googleapis.com" />
+					<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+					<link rel="stylesheet" href={fonts} />
+				</>
+			)
+		}
 	</head>
 	<body>
 		<slot />
 	</body>
 </html>
 
-<style>
-	html,
+<style is:global>
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+	html {
+		scroll-behavior: smooth;
+		-webkit-text-size-adjust: 100%;
+	}
 	body {
 		margin: 0;
-		width: 100%;
-		height: 100%;
+		-webkit-font-smoothing: antialiased;
+	}
+	img {
+		max-width: 100%;
+		display: block;
+	}
+	h1,
+	h2,
+	h3,
+	p {
+		margin: 0;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+		}
 	}
 </style>
