@@ -23,6 +23,9 @@ const piezas = confeti(95, ['#F5C24C', '#EE9A6A', '#8ED1B4', '#A9B4EE', '#F2A7C9
 );
 const coloresTarjeta = ['#FDE2EC', '#E4F5EC', '#ECEBFC', '#FFF1D2', '#FDE6DA', '#E2F1FB'];
 const anio = new Date().getFullYear();
+
+// Crédito de quien hizo el sitio. Con `url` vacía se muestra solo el nombre, sin enlace.
+const credito = { nombre: 'tinyblackhole', url: 'https://tinyblackhole.com' };
 ---
 
 <Layout fonts="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
@@ -209,6 +212,10 @@ const anio = new Date().getFullYear();
 		<footer class="pie">
 			<Image src={negocio.logo} alt="" width={56} height={56} />
 			<p>© {anio} {negocio.nombre} · Piñatas hechas con amor en Cancún</p>
+			<p class="credito">
+				Sitio web por{' '}
+				{credito.url ? <a href={credito.url} target="_blank" rel="noopener">{credito.nombre}</a> : <span>{credito.nombre}</span>}
+			</p>
 		</footer>
 
 		<a href={negocio.whatsapp} class="wa-flotante" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
@@ -946,6 +953,19 @@ const anio = new Date().getFullYear();
 	}
 	.pie img {
 		border-radius: 50%;
+	}
+	.credito {
+		font-size: 13px;
+		opacity: 0.75;
+	}
+	.credito a,
+	.credito span {
+		font-weight: 700;
+		text-decoration: none;
+	}
+	.credito a:hover {
+		color: var(--rosa-fuerte);
+		text-decoration: underline;
 	}
 
 	.wa-flotante {
