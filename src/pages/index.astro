@@ -235,6 +235,11 @@ const anio = new Date().getFullYear();
 </script>
 
 <style>
+	/*
+	 * Mobile-first: los estilos base son para celular.
+	 *   @media (width > 480px)  → celulares grandes y tablets
+	 *   @media (width > 860px)  → computadora
+	 */
 	.d1 {
 		--crema: #fff5ee;
 		--durazno: #fde9dc;
@@ -262,11 +267,13 @@ const anio = new Date().getFullYear();
 		color: inherit;
 	}
 
-	/* Botones */
+	/* Botones: en celular ocupan todo el ancho */
 	.btn {
 		display: inline-flex;
 		align-items: center;
+		justify-content: center;
 		gap: 10px;
+		width: 100%;
 		padding: 14px 26px;
 		border-radius: 999px;
 		font-family: var(--redondo);
@@ -294,12 +301,25 @@ const anio = new Date().getFullYear();
 		box-shadow: 0 6px 0 #ecd6c7;
 	}
 	.btn-chico {
+		width: auto;
 		padding: 9px 18px;
 		font-size: 15px;
 		box-shadow: 0 4px 0 #a82e5f;
 	}
+	button.btn {
+		border: 0;
+		cursor: pointer;
+	}
+	.btn[hidden] {
+		display: none;
+	}
+	@media (width > 480px) {
+		.btn {
+			width: auto;
+		}
+	}
 
-	/* Navegación */
+	/* Navegación: los enlaces de secciones solo aparecen en computadora */
 	.nav {
 		position: sticky;
 		top: 0;
@@ -319,7 +339,7 @@ const anio = new Date().getFullYear();
 		text-decoration: none;
 		font-family: var(--redondo);
 		font-weight: 700;
-		font-size: 18px;
+		font-size: 16px;
 	}
 	.marca img {
 		border-radius: 50%;
@@ -331,7 +351,7 @@ const anio = new Date().getFullYear();
 		color: var(--rosa-fuerte);
 	}
 	.nav nav {
-		display: flex;
+		display: none;
 		gap: 28px;
 		font-weight: 700;
 	}
@@ -341,8 +361,18 @@ const anio = new Date().getFullYear();
 	.nav nav a:hover {
 		color: var(--rosa-fuerte);
 	}
+	@media (width > 480px) {
+		.marca {
+			font-size: 18px;
+		}
+	}
+	@media (width > 860px) {
+		.nav nav {
+			display: flex;
+		}
+	}
 
-	/* Hero */
+	/* Hero (fluido: no necesita cambios por tamaño) */
 	.hero {
 		position: relative;
 		overflow: hidden;
@@ -461,10 +491,15 @@ const anio = new Date().getFullYear();
 
 	/* Secciones */
 	.seccion {
-		padding: 88px clamp(20px, 5vw, 64px);
+		padding: 64px clamp(20px, 5vw, 64px);
 		max-width: 1180px;
 		margin: 0 auto;
 		text-align: center;
+	}
+	@media (width > 480px) {
+		.seccion {
+			padding-block: 88px;
+		}
 	}
 	.sobretitulo {
 		font-family: var(--redondo);
@@ -483,7 +518,7 @@ const anio = new Date().getFullYear();
 		margin-top: 10px;
 	}
 
-	/* Servicios */
+	/* Servicios: la rejilla pone 1, 2 o 3 columnas según quepan */
 	.tarjetas {
 		list-style: none;
 		padding: 0;
@@ -516,7 +551,7 @@ const anio = new Date().getFullYear();
 		color: var(--tinta-suave);
 	}
 
-	/* Galería */
+	/* Galería: 2 columnas en celular y tablet, 3 en computadora */
 	.galeria {
 		max-width: none;
 		background: var(--crema);
@@ -525,11 +560,11 @@ const anio = new Date().getFullYear();
 	.polaroids {
 		list-style: none;
 		padding: 0;
-		margin: 56px auto 40px;
+		margin: 40px auto;
 		max-width: 1080px;
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-		gap: 40px 32px;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 28px 14px;
 	}
 	.polaroids li {
 		--giro: -3deg;
@@ -549,17 +584,17 @@ const anio = new Date().getFullYear();
 		position: relative;
 		margin: 0;
 		background: #fff;
-		padding: 12px 12px 18px;
+		padding: 7px 7px 10px;
 		border-radius: 6px;
 		box-shadow: 0 14px 30px rgba(75, 58, 78, 0.14);
 	}
 	.polaroids figure::before {
 		content: '';
 		position: absolute;
-		top: -12px;
+		top: -9px;
 		left: 50%;
-		width: 90px;
-		height: 26px;
+		width: 56px;
+		height: 18px;
 		translate: -50% 0;
 		rotate: -4deg;
 		background: rgba(246, 195, 67, 0.55);
@@ -581,29 +616,56 @@ const anio = new Date().getFullYear();
 	.polaroids figcaption {
 		display: flex;
 		flex-direction: column;
-		padding-top: 12px;
+		padding-top: 8px;
 		font-family: var(--redondo);
 	}
 	.polaroids figcaption strong {
 		font-weight: 600;
-		font-size: 19px;
+		font-size: 15px;
+		line-height: 1.2;
 	}
 	.polaroids figcaption span {
 		color: var(--tinta-suave);
-		font-size: 15px;
+		font-size: 12.5px;
+		line-height: 1.3;
+		margin-top: 2px;
+	}
+	@media (width > 480px) {
+		.polaroids {
+			margin-top: 56px;
+			gap: 40px 32px;
+		}
+		.polaroids figure {
+			padding: 12px 12px 18px;
+		}
+		.polaroids figure::before {
+			top: -12px;
+			width: 90px;
+			height: 26px;
+		}
+		.polaroids figcaption {
+			padding-top: 12px;
+		}
+		.polaroids figcaption strong {
+			font-size: 19px;
+			line-height: inherit;
+		}
+		.polaroids figcaption span {
+			font-size: 15px;
+			line-height: inherit;
+			margin-top: 0;
+		}
+	}
+	@media (width > 860px) {
+		.polaroids {
+			grid-template-columns: repeat(3, 1fr);
+		}
 	}
 	.acciones-galeria {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		gap: 24px;
-	}
-	button.btn {
-		border: 0;
-		cursor: pointer;
-	}
-	.btn[hidden] {
-		display: none;
 	}
 	.enlace {
 		display: inline-flex;
@@ -619,21 +681,21 @@ const anio = new Date().getFullYear();
 		text-decoration: underline;
 	}
 
-	/* Precios */
+	/* Precios: 2×2 en celular y tablet, 4 en fila en computadora */
 	.tamanos {
 		list-style: none;
 		padding: 0;
 		margin: 48px 0 0;
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-		gap: 20px;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 12px;
 	}
 	.tamanos li {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		padding: 28px 20px;
-		border-radius: 28px;
+		padding: 20px 10px;
+		border-radius: 22px;
 		border: 3px solid #f6dbe5;
 		background: #fff;
 	}
@@ -647,14 +709,15 @@ const anio = new Date().getFullYear();
 		border-color: #fbe3a6;
 	}
 	.pinata {
-		height: 80px;
+		height: 64px;
+		zoom: 0.8;
 		display: flex;
 		align-items: flex-end;
 		line-height: 1;
 		margin-bottom: 14px;
 	}
 	.tamanos h3 {
-		font-size: 24px;
+		font-size: 20px;
 	}
 	.medida {
 		color: var(--tinta-suave);
@@ -664,18 +727,47 @@ const anio = new Date().getFullYear();
 		margin-top: 10px;
 		font-family: var(--redondo);
 		font-weight: 700;
-		font-size: 36px;
+		font-size: 28px;
 		color: var(--rosa-fuerte);
+	}
+	@media (width > 480px) {
+		.tamanos {
+			gap: 20px;
+		}
+		.tamanos li {
+			padding: 28px 20px;
+			border-radius: 28px;
+		}
+		.pinata {
+			height: 80px;
+			zoom: 1;
+		}
+		.tamanos h3 {
+			font-size: 24px;
+		}
+		.precio {
+			font-size: 36px;
+		}
+	}
+	@media (width > 860px) {
+		.tamanos {
+			grid-template-columns: repeat(4, 1fr);
+		}
 	}
 	.notas {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		grid-template-columns: 1fr;
 		gap: 20px;
 		margin-top: 24px;
 		text-align: left;
 	}
+	@media (width > 480px) {
+		.notas {
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		}
+	}
 	.nota {
-		padding: 24px 28px;
+		padding: 20px 22px;
 		border-radius: 24px;
 		border: 2px dashed #e8c6b4;
 		background: var(--crema);
@@ -692,14 +784,14 @@ const anio = new Date().getFullYear();
 	.nota.extra {
 		display: flex;
 		align-items: center;
-		gap: 20px;
+		gap: 16px;
 		border-color: #b9e1cf;
 		background: #eff9f4;
 	}
 	.nota.extra img {
 		flex-shrink: 0;
-		width: 96px;
-		height: 128px;
+		width: 80px;
+		height: 107px;
 		object-fit: cover;
 		border-radius: 14px;
 		border: 4px solid #fff;
@@ -713,8 +805,20 @@ const anio = new Date().getFullYear();
 	.nota.extra p {
 		color: var(--tinta-suave);
 	}
+	@media (width > 480px) {
+		.nota {
+			padding: 24px 28px;
+		}
+		.nota.extra {
+			gap: 20px;
+		}
+		.nota.extra img {
+			width: 96px;
+			height: 128px;
+		}
+	}
 
-	/* Pasos */
+	/* Pasos: 1 columna en celular, 2 en tablet, 4 en computadora */
 	.pasos ol {
 		list-style: none;
 		padding: 0;
@@ -722,6 +826,16 @@ const anio = new Date().getFullYear();
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
 		gap: 28px;
+	}
+	@media (width > 480px) {
+		.pasos ol {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+	@media (width > 860px) {
+		.pasos ol {
+			grid-template-columns: repeat(4, 1fr);
+		}
 	}
 	.pasos li {
 		position: relative;
@@ -762,13 +876,13 @@ const anio = new Date().getFullYear();
 		margin: 0 auto;
 	}
 
-	/* Contacto */
+	/* Contacto: apilado en celular y tablet, en dos columnas en computadora */
 	.contacto {
 		padding-top: 24px;
 	}
 	.tarjeta-contacto {
 		display: grid;
-		grid-template-columns: 1.3fr 1fr;
+		grid-template-columns: 1fr;
 		gap: 40px;
 		align-items: center;
 		padding: clamp(32px, 5vw, 56px);
@@ -778,6 +892,11 @@ const anio = new Date().getFullYear();
 			radial-gradient(circle at 8% 90%, #86cfb033 0 80px, transparent 81px),
 			var(--durazno);
 		text-align: left;
+	}
+	@media (width > 860px) {
+		.tarjeta-contacto {
+			grid-template-columns: 1.3fr 1fr;
+		}
 	}
 	.tarjeta-contacto h2 {
 		font-size: clamp(30px, 3.6vw, 42px);
@@ -852,73 +971,5 @@ const anio = new Date().getFullYear();
 	button:focus-visible {
 		outline: 3px solid var(--lila);
 		outline-offset: 3px;
-	}
-
-	@media (max-width: 860px) {
-		.nav nav {
-			display: none;
-		}
-		.tarjeta-contacto {
-			grid-template-columns: 1fr;
-		}
-	}
-	@media (max-width: 480px) {
-		.marca span {
-			font-size: 16px;
-		}
-		.btn {
-			width: 100%;
-			justify-content: center;
-		}
-		.btn-chico {
-			width: auto;
-		}
-		.seccion {
-			padding-top: 64px;
-			padding-bottom: 64px;
-		}
-		.polaroids {
-			grid-template-columns: 1fr 1fr;
-			gap: 28px 14px;
-			margin-top: 40px;
-		}
-		.polaroids figure {
-			padding: 7px 7px 10px;
-		}
-		.polaroids figure::before {
-			width: 56px;
-			height: 18px;
-			top: -9px;
-		}
-		.polaroids figcaption {
-			padding-top: 8px;
-		}
-		.polaroids figcaption strong {
-			font-size: 15px;
-			line-height: 1.2;
-		}
-		.polaroids figcaption span {
-			font-size: 12.5px;
-			line-height: 1.3;
-			margin-top: 2px;
-		}
-		.tamanos {
-			grid-template-columns: 1fr 1fr;
-			gap: 12px;
-		}
-		.tamanos li {
-			padding: 20px 10px;
-			border-radius: 22px;
-		}
-		.pinata {
-			height: 64px;
-			zoom: 0.8;
-		}
-		.tamanos h3 {
-			font-size: 20px;
-		}
-		.precio {
-			font-size: 28px;
-		}
 	}
 </style>
